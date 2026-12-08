@@ -78,9 +78,11 @@ img {
     display: none !important;
 }
 
-/* Continuous single-page layout: all sections remain visible. */
-.page-section { display: block; }
-section[id] { scroll-margin-top: 76px; }
+/* Independent tab/page layout: show only the selected top-level section. */
+.page-section { display: none; }
+.page-section.active-page { display: block; }
+body { min-height: 100vh; }
+
 
 
 /* =========================================================
@@ -3929,12 +3931,13 @@ function showYear(year, button) {
 
 
 /* =========================================================
-   CONTINUOUS-PAGE NAVIGATION + ACTIVE SECTION INDICATOR
+   INDEPENDENT TAB / PAGE NAVIGATION
+   All sections sharing a data-page value form one tab's content.
 ========================================================= */
 const nav = document.getElementById("navLinks");
 const navItems = [...document.querySelectorAll(".nav-links a[data-page]")];
-const sectionIds = navItems.map(link => link.dataset.page);
-const anchorSections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+const pageSections = [...document.querySelectorAll(".page-section[data-page]")];
+const validPages = [...new Set(navItems.map(link => link.dataset.page))];
 
 function closeMobileMenu() {
     nav.classList.remove("open");
@@ -3942,46 +3945,62 @@ function closeMobileMenu() {
     if (menuButton) menuButton.setAttribute("aria-expanded", "false");
 }
 
-function setActiveNavigation(id) {
+function showPage(page, updateHistory = true, scrollToTop = true) {
+    const selectedPage = validPages.includes(page) ? page : "home";
+
+    // Hide every page group, then reveal all content belonging to this tab.
+    pageSections.forEach(section => {
+        const active = section.dataset.page === selectedPage;
+        section.classList.toggle("active-page", active);
+        section.setAttribute("aria-hidden", active ? "false" : "true");
+    });
+
     navItems.forEach(link => {
-        const active = link.dataset.page === id;
+        const active = link.dataset.page === selectedPage;
         link.classList.toggle("active", active);
-        if (active) link.setAttribute("aria-current", "location");
+        if (active) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
     });
+
+    if (updateHistory) {
+        history.pushState({ page: selectedPage }, "", "#" + selectedPage);
+    }
+
+    closeMobileMenu();
+
+    // A new tab starts at its own beginning, not halfway down a previous tab.
+    if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+    }
 }
 
 navItems.forEach(link => {
     link.addEventListener("click", event => {
-        const targetId = link.dataset.page;
-        const target = document.getElementById(targetId);
-        if (!target) return;
         event.preventDefault();
-        closeMobileMenu();
-        history.pushState(null, "", `#${targetId}`);
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        setActiveNavigation(targetId);
+        showPage(link.dataset.page);
     });
 });
 
-const sectionObserver = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-    if (visible.length) setActiveNavigation(visible[0].target.id);
-}, { rootMargin: "-22% 0px -68% 0px", threshold: [0, .15, .35, .6] });
-anchorSections.forEach(section => sectionObserver.observe(section));
-
-function navigateToHash() {
-    const id = decodeURIComponent(location.hash.replace(/^#/, ""));
-    if (!id) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    const target = document.getElementById(id);
-    if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        if (sectionIds.includes(id)) setActiveNavigation(id);
+// Hero buttons and other in-page links should switch tabs as well.
+document.querySelectorAll('a[href^="#"]:not(.nav-links a)').forEach(link => {
+    const targetPage = link.getAttribute("href").slice(1);
+    if (validPages.includes(targetPage)) {
+        link.addEventListener("click", event => {
+            event.preventDefault();
+            showPage(targetPage);
+        });
     }
-}
-window.addEventListener("popstate", navigateToHash);
-window.addEventListener("hashchange", navigateToHash);
+});
+
+// Load the requested tab directly when a visitor opens a bookmarked URL.
+const initialPage = decodeURIComponent(window.location.hash.slice(1));
+showPage(validPages.includes(initialPage) ? initialPage : "home", false, false);
+
+// Browser back/forward switches tabs without leaving the tabbed layout.
+window.addEventListener("popstate", () => {
+    const page = decodeURIComponent(window.location.hash.slice(1));
+    showPage(validPages.includes(page) ? page : "home", false, true);
+});
 
 /* =========================================================
    PUBLICATION SEARCH — searches every year at once
