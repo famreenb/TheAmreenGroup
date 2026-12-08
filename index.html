@@ -3,11 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10243a">
-<meta property="og:title" content="The AMREEN Group | Computational Energy Materials">
-<meta property="og:description" content="Computational design and atomistic modelling of next-generation energy materials at RISE, TCG CREST, Kolkata.">
 
 <title>The AMREEN Group | Computational Energy Materials</title>
+<meta name="theme-color" content="#102b46">
 
 <meta name="description"
       content="The AMREEN Group at RISE, TCG CREST, Kolkata — computational design and atomistic modelling of next-generation energy materials.">
@@ -80,17 +78,9 @@ img {
     display: none !important;
 }
 
-/* =========================================================
-   SINGLE-PAGE TAB NAVIGATION
-   Only the selected top-level page is visible.
-========================================================= */
-.page-section {
-    display: none;
-}
-
-.page-section.active-page {
-    display: block;
-}
+/* Continuous single-page layout: all sections remain visible. */
+.page-section { display: block; }
+section[id] { scroll-margin-top: 76px; }
 
 
 /* =========================================================
@@ -1215,426 +1205,115 @@ footer {
 
 
 /* =========================================================
-   AMREEN GROUP — VISUAL REFINEMENT LAYER
-   This layer intentionally overrides the original styles.
+   AMREEN GROUP — VISUAL REDESIGN LAYER
 ========================================================= */
-
 :root {
-    --navy: #10243a;
-    --blue: #183f5d;
-    --light-blue: #eaf3f5;
-    --accent: #087e83;
-    --dark: #132536;
-    --text: #3e5262;
-    --muted: #718292;
-    --light: #f4f7f8;
-    --border: #dce5e9;
-    --gold: #c79b4b;
+    --navy: #102b46;
+    --blue: #1c5578;
+    --accent: #087e8b;
+    --light-blue: #eaf5f6;
+    --light: #f4f7f9;
+    --border: #dbe4ea;
     --max-width: 1220px;
 }
-
-body {
-    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: #405363;
-    line-height: 1.75;
-    letter-spacing: 0.005em;
-}
-
-a { transition: color .2s ease, background .2s ease, border-color .2s ease; }
-
-:focus-visible {
-    outline: 3px solid #d6ad62;
-    outline-offset: 3px;
-}
-
-.container { width: min(92%, var(--max-width)); }
-
-/* Institutional strip and identity */
-.institution-bar {
-    background: #edf2f4;
-    color: #526777;
-    font-size: .78rem;
-    letter-spacing: .025em;
-}
-
-.institution-bar .container { min-height: 39px; }
-
-.site-header {
-    background: rgba(255,255,255,.97);
-    border-bottom: 1px solid #e5ebee;
-}
-
-.header-main {
-    min-height: 122px;
-    gap: 24px;
-}
-
+html { scroll-padding-top: 78px; }
+body { color: #34495a; letter-spacing: .005em; }
+.institution-bar { background: #eef3f6; font-size: .78rem; }
+.site-header { border-bottom: 0; }
+.header-main { min-height: 122px; }
+.group-logo { width: 104px; }
 .brand { gap: 20px; }
-.group-logo { width: 102px; max-height: 96px; }
-.brand-text h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.8rem, 3vw, 2.35rem);
-    font-weight: 500;
-    letter-spacing: -.04em;
-}
-.brand-text p {
-    max-width: 590px;
-    font-size: .82rem;
-    line-height: 1.5;
-    letter-spacing: .015em;
-}
-.header-affiliation {
-    padding-left: 24px;
-    border-left: 1px solid var(--border);
-    font-size: .84rem;
-    line-height: 1.6;
-}
-
-/* Navigation */
-.main-nav {
-    background: #10243a;
-    box-shadow: 0 5px 18px rgba(16,36,58,.12);
-}
-.nav-inner { min-height: 56px; }
-.nav-links a {
-    padding: 17px 16px;
-    font-size: .84rem;
-    letter-spacing: .02em;
-}
-.nav-links a:hover,
-.nav-links a.active {
-    background: #1a465d;
-    box-shadow: inset 0 -3px 0 #d0a75e;
-}
-.mobile-menu { padding: 10px 4px; }
-
-/* Hero */
-.hero {
-    position: relative;
-    min-height: 570px;
-    isolation: isolate;
-    background:
-        linear-gradient(90deg, rgba(8,25,42,.96) 0%, rgba(13,43,64,.88) 52%, rgba(13,43,64,.48) 100%),
-        url("images/high_entropy_figure.jpg") center 48%/cover;
-}
-.hero::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: auto 0 0;
-    height: 5px;
-    background: linear-gradient(90deg, #087e83, #d0a75e, transparent 80%);
-}
+.brand-text h1 { font-size: clamp(1.8rem, 3vw, 2.45rem); letter-spacing: -.8px; }
+.main-nav { box-shadow: 0 5px 18px rgba(10,35,55,.13); }
+.nav-links { gap: 3px; }
+.nav-links a { padding: 14px 15px; font-size: .88rem; border-bottom: 3px solid transparent; }
+.nav-links a.active { background: rgba(255,255,255,.08); border-bottom-color: #77c6d1; }
+.hero { min-height: 570px; background-position: center 45%; position: relative; isolation: isolate; }
+.hero::after { content:""; position:absolute; inset:0; z-index:-1; background: radial-gradient(circle at 82% 48%, rgba(83,164,179,.2), transparent 38%); }
 .hero-content { max-width: 900px; padding: 92px 0; }
-.hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 13px;
-    border: 1px solid rgba(220,239,244,.35);
-    border-radius: 3px;
-    background: rgba(255,255,255,.07);
-    color: #c5e2e6;
-    font-size: .72rem;
-    letter-spacing: .17em;
-}
-.hero h2 {
-    max-width: 850px;
-    margin-top: 22px;
-    font-size: clamp(2.8rem, 6.3vw, 5rem);
-    letter-spacing: -.045em;
-    line-height: 1.04;
-}
-.hero p {
-    max-width: 760px;
-    margin-top: 22px;
-    color: #e0eaf0;
-    font-size: 1.08rem;
-}
-.hero-buttons { margin-top: 34px; gap: 12px; }
-.btn {
-    border-radius: 3px;
-    padding: 13px 23px;
-    font-weight: 650;
-    letter-spacing: .015em;
-}
-.btn-primary {
-    background: #d4ad68;
-    border-color: #d4ad68;
-    color: #142b40;
-}
-.btn-primary:hover {
-    background: #e4c487;
-    border-color: #e4c487;
-    color: #142b40;
-}
-.btn:not(.btn-primary) {
-    background: rgba(255,255,255,.07);
-    border-color: rgba(255,255,255,.55);
-}
-.btn:not(.btn-primary):hover { background: #fff; }
-
-/* Sections and headings */
+.hero-kicker { display:inline-block; padding: 7px 12px; border:1px solid rgba(255,255,255,.3); border-radius: 3px; background:rgba(255,255,255,.07); }
+.hero h2 { max-width: 850px; font-size: clamp(2.7rem, 5.8vw, 4.8rem); letter-spacing:-1.2px; }
+.hero p { max-width: 760px; font-size:1.08rem; }
+.btn { border-radius:3px; padding:13px 23px; font-weight:600; }
 .section { padding: 88px 0; }
-.section-light { background: #f4f7f8; }
-.section-header { margin-bottom: 42px; }
-.section-label {
-    color: #087e83;
-    font-size: .72rem;
-    letter-spacing: .18em;
-}
-.section h2 {
-    font-size: clamp(2rem, 3.5vw, 2.75rem);
-    letter-spacing: -.025em;
-}
-.section-header p { max-width: 760px; font-size: .98rem; }
-.section-dark {
-    background:
-        radial-gradient(ellipse at 90% 10%, rgba(8,126,131,.18), transparent 42%),
-        #10243a;
-}
+.section-header { margin-bottom: 48px; }
+.section-label { letter-spacing:2.2px; font-size:.72rem; }
+.section h2 { font-size: clamp(2rem, 3.5vw, 2.65rem); letter-spacing:-.5px; }
+.research-grid { gap:22px; }
+.research-item { border-radius:5px; overflow:hidden; box-shadow:0 5px 18px rgba(16,42,67,.045); }
+.research-image { height:220px; }
+.research-content { padding:25px 26px 28px; }
+.research-content h3 { font-size:1.42rem; }
+.approach-item { padding:34px 27px; }
+.highlight { border-radius:5px; overflow:hidden; box-shadow:0 5px 18px rgba(16,42,67,.045); }
+.news-item { grid-template-columns:130px 1fr; }
+.pub-item { padding-top:22px; padding-bottom:22px; }
+.pub-title { line-height:1.6; }
+.pi-profile { gap:52px; }
+.person img { border-width:4px; }
+.opportunity { border-radius:4px; box-shadow:0 5px 18px rgba(16,42,67,.045); }
+.contact-section { background:linear-gradient(135deg,#102b46 0%,#153f5d 100%); }
+footer { letter-spacing:.02em; }
+.back-to-top { border-radius:3px; box-shadow:0 6px 18px rgba(0,0,0,.2); }
 
-/* Intro */
-.introduction { gap: 72px; }
-.introduction-text { font-size: 1rem; }
-.research-statement {
-    border-left: 3px solid #c79b4b;
-    padding: 16px 0 16px 23px;
-    font-size: 1.25rem;
-}
-.focus-item { padding: 15px 0; }
-.focus-item span:first-child { font-size: .91rem; }
-.focus-item span:last-child { font-size: .83rem; }
+/* Publication finder */
+.publication-search-wrap { margin: 0 0 22px; }
+.publication-search { width:100%; max-width:620px; padding:14px 16px; border:1px solid var(--border); border-radius:4px; font:inherit; color:var(--navy); background:#fff; outline:none; }
+.publication-search:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(8,126,139,.12); }
+.publication-search-hint { margin:8px 0 0; color:var(--muted); font-size:.82rem; }
+.publication-tabs.searching { opacity:.4; pointer-events:none; }
+.pub-year.search-mode { display:block; }
+.pub-item.search-hidden { display:none !important; }
+.pub-search-empty { display:none; padding:24px 0; color:var(--muted); }
+.pub-search-empty.visible { display:block; }
 
-/* Research cards */
-.research-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.research-item {
-    border: 1px solid #e0e8eb;
-    border-radius: 5px;
-    overflow: hidden;
-    box-shadow: 0 5px 18px rgba(16,36,58,.035);
-}
-.research-item:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 32px rgba(16,36,58,.12);
-}
-.research-image { height: 220px; }
-.research-image img { filter: saturate(.88); }
-.research-content { padding: 24px 25px 27px; }
-.research-number {
-    color: #a47b35;
-    letter-spacing: .14em;
-}
-.research-content h3 { line-height: 1.3; }
-.research-content p { line-height: 1.65; }
+/* Eva enquiry assistant */
+.eva-panel { margin-top:68px; display:grid; grid-template-columns:.85fr 1.15fr; gap:34px; align-items:start; }
+.eva-intro { padding:28px 4px 0 0; }
+.eva-kicker { color:#9ed2e5; text-transform:uppercase; letter-spacing:2px; font-size:.72rem; font-weight:700; }
+.eva-intro h3 { margin:9px 0 12px; color:#fff; font:400 2rem/1.2 Georgia,serif; }
+.eva-intro p { color:#cdd9e2; font-size:.95rem; }
+.eva-card { background:#fff; color:var(--text); border-radius:7px; overflow:hidden; box-shadow:0 18px 45px rgba(0,0,0,.2); }
+.eva-card-head { display:flex; align-items:center; gap:12px; padding:17px 21px; background:#f0f6f8; border-bottom:1px solid #dce8ed; }
+.eva-avatar { width:39px; height:39px; display:grid; place-items:center; border-radius:50%; background:var(--navy); color:white; font-weight:700; }
+.eva-card-head strong { display:block; color:var(--navy); }
+.eva-card-head small { color:#6c7d89; }
+.eva-chat { padding:20px 21px 8px; }
+.eva-message { max-width:95%; padding:13px 15px; border-radius:4px 13px 13px 13px; background:#eef4f7; color:#34495a; font-size:.9rem; line-height:1.55; }
+.eva-topic-label { margin:18px 0 9px; color:#607482; font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; }
+.eva-topics { display:flex; flex-wrap:wrap; gap:8px; }
+.eva-topic { border:1px solid #c9d9e2; border-radius:20px; background:white; color:#214a63; padding:8px 12px; font-size:.78rem; cursor:pointer; transition:.2s; }
+.eva-topic:hover,.eva-topic.selected { background:#e4f3f4; border-color:#16828b; color:#075d67; }
+.eva-selected-topic { min-height:24px; margin:12px 0 2px; color:#0b6d77; font-size:.83rem; font-weight:600; }
+.eva-form { padding:12px 21px 22px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.eva-form label { display:block; color:#3d5261; font-size:.78rem; font-weight:650; }
+.eva-form input,.eva-form textarea { width:100%; margin-top:5px; padding:10px 11px; border:1px solid #d4dfe5; border-radius:4px; font:inherit; font-size:.87rem; color:#243746; background:#fff; }
+.eva-form input:focus,.eva-form textarea:focus { outline:none; border-color:#16828b; box-shadow:0 0 0 3px rgba(22,130,139,.1); }
+.eva-form .full { grid-column:1/-1; }
+.eva-form textarea { min-height:105px; resize:vertical; }
+.eva-submit { grid-column:1/-1; border:0; border-radius:4px; padding:13px 17px; background:#087e8b; color:white; font:600 .9rem/1.2 system-ui, sans-serif; cursor:pointer; }
+.eva-submit:hover { background:#076b76; }
+.eva-privacy { grid-column:1/-1; margin:0; color:#71818b; font-size:.72rem; }
+.eva-status { display:none; margin:0 21px 20px; padding:11px 13px; border-radius:4px; font-size:.82rem; }
+.eva-status.visible { display:block; }
+.eva-status.error { background:#fff1ef; color:#923c30; }
+.eva-status.success { background:#eaf7ef; color:#23633a; }
+.eva-honey { position:absolute !important; left:-10000px !important; width:1px !important; height:1px !important; overflow:hidden !important; }
 
-/* Approach */
-.approach-grid { border-color: rgba(255,255,255,.18); }
-.approach-item { padding: 32px 26px; }
-.approach-number { color: #d5b16f; }
-.approach-item h3 { font-size: 1.32rem; }
-
-/* Research highlights */
-.highlight-grid { gap: 22px; }
-.highlight {
-    border: 1px solid #e1e8eb;
-    border-radius: 5px;
-    overflow: hidden;
-    box-shadow: 0 5px 18px rgba(16,36,58,.04);
-}
-.highlight-image { min-height: 220px; overflow: hidden; }
-.highlight-image img { transition: transform .45s ease; }
-.highlight:hover .highlight-image img { transform: scale(1.04); }
-.highlight-content { padding: 25px 26px; }
-.highlight-content h3 { line-height: 1.3; }
-.highlight-content a { font-weight: 650; font-size: .88rem; }
-
-/* News */
-.news-list { border-top-color: #dce5e9; }
-.news-item {
-    grid-template-columns: 145px 1fr;
-    gap: 34px;
-    padding: 25px 0;
-}
-.news-date {
-    font-size: .75rem;
-    letter-spacing: .07em;
-    padding-top: 3px;
-}
-.news-item h3 { font-size: 1.04rem; line-height: 1.5; }
-.news-item p { max-width: 850px; }
-
-/* Publication search and list */
-.publication-search {
-    max-width: 640px;
-    margin: 0 0 28px;
-}
-.publication-search label {
-    display: block;
-    margin-bottom: 8px;
-    color: var(--navy);
-    font-size: .84rem;
-    font-weight: 700;
-}
-.publication-search input {
-    width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #ccd9df;
-    border-radius: 4px;
-    background: #fbfcfd;
-    color: var(--dark);
-    font: inherit;
-    font-size: .9rem;
-}
-.publication-search input:focus {
-    outline: 3px solid rgba(8,126,131,.15);
-    border-color: #087e83;
-}
-.publication-search-note { min-height: 1.2em; margin: 6px 0 0; color: var(--muted); font-size: .8rem; }
-.publication-tabs { gap: 6px; border-bottom-color: #dce5e9; }
-.pub-tab { border-radius: 3px; }
-.pub-tab.active { color: #fff; background: #10243a; }
-.pub-item { padding-top: 21px; padding-bottom: 21px; line-height: 1.7; }
-.pub-title { font-weight: 650; }
-.pub-link { display: inline-block; font-weight: 700; }
-
-/* People */
-.pi-profile {
-    grid-template-columns: 235px 1fr;
-    gap: 48px;
-    padding-bottom: 60px;
-}
-.pi-photo {
-    width: 218px;
-    height: 218px;
-    border: 6px solid #edf2f4;
-    box-shadow: 0 10px 28px rgba(16,36,58,.12);
-}
-.pi-profile h3 { letter-spacing: -.025em; }
-.people-title { margin-top: 58px; }
-.people-grid { gap: 35px 28px; }
-.person {
-    padding: 25px 18px;
-    border: 1px solid #e3eaed;
-    border-radius: 5px;
-    background: #fff;
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-.person:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(16,36,58,.08);
-}
-.person img {
-    width: 132px;
-    height: 132px;
-    border: 4px solid #edf2f4;
-}
-.person h3 { line-height: 1.35; }
-
-/* Collaborations and gallery */
-.collaboration-list { gap: 0 20px; }
-.collaboration { padding: 20px 18px; }
-.gallery-grid { column-gap: 20px; }
-.gallery-grid figure {
-    border-radius: 4px;
-    box-shadow: 0 5px 18px rgba(16,36,58,.08);
-}
-.gallery-grid img { transition: transform .45s ease; }
-.gallery-grid figure:hover img { transform: scale(1.035); }
-
-/* Opportunities */
-.opportunity-grid { gap: 22px; }
-.opportunity {
-    border: 1px solid #e0e8eb;
-    border-top: 4px solid #087e83;
-    border-radius: 4px;
-    box-shadow: 0 5px 18px rgba(16,36,58,.04);
-}
-.opportunity h3 { line-height: 1.35; }
-
-/* Contact and footer */
-.contact-section {
-    background:
-        radial-gradient(ellipse at 10% 90%, rgba(8,126,131,.18), transparent 42%),
-        #10243a;
-}
-.contact-grid { gap: 80px; }
-.contact-row { padding: 19px 0; }
-.contact-value { line-height: 1.8; }
-.social-links a { border-radius: 4px; }
-.social-links a:hover { background: #d4ad68; }
-footer { background: #091827; }
-.footer-content { align-items: center; }
-
-/* Modal */
-.modal { backdrop-filter: blur(5px); }
-.modal-box {
-    border-radius: 6px;
-    box-shadow: 0 25px 80px rgba(0,0,0,.25);
-}
-.modal-close {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-}
-.modal-close:hover { background: #eef3f5; }
-
-/* Back-to-top */
-.back-to-top {
-    border-radius: 4px;
-    box-shadow: 0 5px 18px rgba(16,36,58,.2);
-    font-size: 1.2rem;
-}
-.back-to-top:hover { background: #10243a; }
-
-/* Responsive refinements */
-@media (max-width: 1000px) {
-    .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .introduction { gap: 42px; }
-}
-@media (max-width: 760px) {
-    .header-main { min-height: 96px; }
-    .group-logo { width: 70px; }
-    .brand-text h1 { font-size: 1.55rem; }
-    .brand-text p { max-width: 290px; font-size: .69rem; }
-    .main-nav { position: sticky; }
-    .nav-links { background: #10243a; }
-    .nav-links a { padding: 13px 12px; }
-    .hero { min-height: 510px; background-position: 58% center; }
-    .hero-content { padding: 68px 0; }
-    .hero h2 { font-size: clamp(2.55rem, 11vw, 3.65rem); }
-    .hero p { font-size: 1rem; }
-    .section { padding: 62px 0; }
-    .research-grid { grid-template-columns: 1fr; }
-    .research-image { height: 225px; }
-    .pi-profile { grid-template-columns: 1fr; }
-    .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .news-item { grid-template-columns: 1fr; gap: 4px; }
-    .contact-grid { gap: 42px; }
-}
-@media (max-width: 480px) {
-    .brand { gap: 10px; }
-    .group-logo { width: 58px; }
-    .brand-text h1 { font-size: 1.3rem; }
-    .brand-text p { max-width: 235px; font-size: .62rem; }
-    .hero { min-height: 500px; }
-    .hero-kicker { font-size: .62rem; letter-spacing: .1em; }
-    .hero h2 { font-size: 2.55rem; }
-    .hero-buttons { align-items: stretch; flex-direction: column; max-width: 250px; }
-    .btn { text-align: center; }
-    .people-grid { grid-template-columns: 1fr; }
-    .gallery-grid { columns: 1; }
-    .modal { padding: 12px; }
-    .modal-box { padding: 55px 23px 28px; }
-    .footer-content { flex-direction: column; align-items: flex-start; }
+@media (max-width:760px) {
+  .header-main { min-height:100px; }
+  .group-logo { width:72px; }
+  .nav-links a { padding:12px 15px; border-bottom:0; }
+  .hero { min-height:500px; }
+  .section { padding:62px 0; }
+  .eva-panel { grid-template-columns:1fr; gap:18px; margin-top:45px; }
+  .eva-intro { padding:0; }
+  .eva-form { grid-template-columns:1fr; }
+  .eva-form .full,.eva-submit,.eva-privacy { grid-column:1; }
 }
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-    }
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
 
 </style>
@@ -1655,11 +1334,11 @@ footer { background: #091827; }
         </div>
 
         <div class="institution-links">
-            <a href="https://www.tcgcrest.org/" target="_blank">
+            <a href="https://www.tcgcrest.org/" target="_blank" rel="noopener noreferrer">
                 TCG CREST
             </a>
 
-            <a href="https://www.tcgcrest.org/institutes/rise/" target="_blank">
+            <a href="https://www.tcgcrest.org/institutes/rise/" target="_blank" rel="noopener noreferrer">
                 RISE
             </a>
         </div>
@@ -1721,8 +1400,8 @@ footer { background: #091827; }
             class="mobile-menu"
             onclick="toggleMenu()"
             aria-label="Toggle navigation"
-            aria-controls="navLinks"
             aria-expanded="false"
+            aria-controls="navLinks"
         >
             ☰
         </button>
@@ -2032,39 +1711,6 @@ footer { background: #091827; }
 
             </article>
 
-            <article class="research-item" onclick="openResearch('solid')">
-                <div class="research-image">
-                    <img src="images/electrolyte_design_figure.jpg" alt="Solid-state electrolyte research">
-                </div>
-                <div class="research-content">
-                    <div class="research-number">04</div>
-                    <h3>Solid-State Electrolytes</h3>
-                    <p>Investigating ionic migration, defects, grain boundaries and interfacial stability.</p>
-                </div>
-            </article>
-
-            <article class="research-item" onclick="openResearch('entropy')">
-                <div class="research-image">
-                    <img src="images/high_entropy_figure.jpg" alt="High-entropy energy materials">
-                </div>
-                <div class="research-content">
-                    <div class="research-number">05</div>
-                    <h3>High-Entropy Materials</h3>
-                    <p>Understanding compositional disorder, phase stability and transport in complex materials.</p>
-                </div>
-            </article>
-
-            <article class="research-item" onclick="openResearch('ml')">
-                <div class="research-image">
-                    <img src="images/anode_design.png" alt="Atomistic and machine-learning modelling">
-                </div>
-                <div class="research-content">
-                    <div class="research-number">06</div>
-                    <h3>ML Interatomic Potentials</h3>
-                    <p>Benchmarking machine-learning potentials for larger-scale atomistic simulations.</p>
-                </div>
-            </article>
-
 
         </div>
 
@@ -2077,7 +1723,7 @@ footer { background: #091827; }
      RESEARCH MODAL
 ======================================================== -->
 
-<div class="modal" id="researchModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal" id="researchModal">
 
     <div class="modal-box">
 
@@ -2247,7 +1893,7 @@ footer { background: #091827; }
                     <p style="margin-top:15px;">
                         <a
                             href="https://doi.org/10.1002/aenm.202503573"
-                            target="_blank"
+                            target="_blank" rel="noopener noreferrer"
                         >
                             Read publication →
                         </a>
@@ -2285,7 +1931,7 @@ footer { background: #091827; }
                     <p style="margin-top:15px;">
                         <a
                             href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aenm.202503588"
-                            target="_blank"
+                            target="_blank" rel="noopener noreferrer"
                         >
                             Read publication →
                         </a>
@@ -2322,7 +1968,7 @@ footer { background: #091827; }
                     <p style="margin-top:15px;">
                         <a
                             href="https://doi.org/10.1002/smll.202507064"
-                            target="_blank"
+                            target="_blank" rel="noopener noreferrer"
                         >
                             Read publication →
                         </a>
@@ -2567,13 +2213,20 @@ footer { background: #091827; }
         </div>
 
 
-        <div class="publication-search">
-            <label for="publicationSearch">Find a publication</label>
-            <input type="search" id="publicationSearch"
-                   placeholder="Search title, author, journal or keyword"
-                   autocomplete="off">
-            <p class="publication-search-note" id="publicationSearchStatus" aria-live="polite"></p>
+        <div class="publication-search-wrap">
+            <label class="section-label" for="publicationSearch">Find a publication</label>
+            <input
+                type="search"
+                id="publicationSearch"
+                class="publication-search"
+                placeholder="Search by title, author, journal or keyword…"
+                autocomplete="off"
+                aria-describedby="publicationSearchHint"
+            >
+            <p class="publication-search-hint" id="publicationSearchHint">Search across all publication years. Clear the search to return to year-wise browsing.</p>
         </div>
+
+        <p class="pub-search-empty" id="publicationSearchEmpty" role="status">No publications match your search. Try another author, title or keyword.</p>
 
         <div class="publication-tabs">
 
@@ -2604,7 +2257,7 @@ footer { background: #091827; }
                         “High-Capacity All-Solid-State Lithium Storage Enabled by Operando Stress Suppression in SnSbBi-Graphite Alloy Anodes,”
                     </span>
                     <span class="pub-journal">Batteries and Supercaps </span>, 2026.
-                    <a class="pub-link" href="https://doi.org/10.1002/batt.70547" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/batt.70547" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li> 
 
                   <li class="pub-item">
@@ -2613,7 +2266,7 @@ footer { background: #091827; }
                         “Role of Ligand-to-Metal Charge Transfer in Anionic Redox Activity of the Layered Oxide Cathode for Na-Ion Batteries,”
                     </span>
                     <span class="pub-journal">Chemistry of Materials </span>, 2026.
-                    <a class="pub-link" href="https://doi.org/10.1021/acs.chemmater.6c00365" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1021/acs.chemmater.6c00365" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>                    
 
                  <li class="pub-item">
@@ -2622,7 +2275,7 @@ footer { background: #091827; }
                         “Regulating Hybrid Na+/Zn2+-Ion Acetonitrile-Water Electrolyte Enables High Rate and Long-Life Na3V2(PO4)3 Cathode for Zn-Ion Batteries,”
                     </span>
                     <span class="pub-journal">Advanced Energy materials </span>, 2026.
-                    <a class="pub-link" href="https://doi.org/10.1002/aenm.71539" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/aenm.71539" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>  
 
                   <li class="pub-item">
@@ -2631,7 +2284,7 @@ footer { background: #091827; }
                         “Regulating Electronic Properties of Bi2MoO6 via Atomic-Scale Sn Engineering to Construct Multiple Active Sites for Solar Nitrogen Fixation Under Ambient Conditions”
                     </span>
                     <span class="pub-journal">Small </span>, 2026.
-                    <a class="pub-link" href="https://doi.org/10.1002/smll.75287" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/smll.75287" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
                   
                   <li class="pub-item">
@@ -2640,7 +2293,7 @@ footer { background: #091827; }
                         “Bi–Mo dual-site engineering in sulfides for efficient selective solar nitrate reduction to ammonia,”
                     </span>
                     <span class="pub-journal">J. Mater. Chem. A </span>, 2026.
-                    <a class="pub-link" href="https://doi.org/10.1039/d6ta03560d" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1039/d6ta03560d" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                    <li class="pub-item">
@@ -2649,7 +2302,7 @@ footer { background: #091827; }
                         “Insights into the Transition from Ionic Insulator to Conductor for Li-Mn-Cl-Based Halospinel,”
                     </span>
                     <span class="pub-journal">ACS Energy Lett.</span>, 2026.
-                    <a class="pub-link" href="https://doi.org/10.1021/acsenergylett.6c01247" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1021/acsenergylett.6c01247" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2658,7 +2311,7 @@ footer { background: #091827; }
                         “Multimodal Computational Insights Into Hydrogen Evolution Reaction Mitigation in Zn Electrolytes: The Role of Anion-Surface Coupling,”
                     </span>
                     <span class="pub-journal">Batteries & Supercaps</span>, 2026.
-                    <a class="pub-link" href="https://doi.org/10.1002/batt.202600001" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/batt.202600001" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2668,7 +2321,7 @@ footer { background: #091827; }
                         “Strategic Screening of Dopants for Na<sub>0.67</sub>Ni<sub>0.33</sub>Mn<sub>0.67</sub>O<sub>2</sub> Cathodes: A Computational Roadmap for Sodium-Ion Battery Innovation,”
                     </span>
                     <span class="pub-journal">Small</span>, 2026.
-                    <a class="pub-link" href="https://doi.org/10.1002/smll.202513165" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/smll.202513165" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2679,7 +2332,7 @@ footer { background: #091827; }
                         “LiBr-Rich SEI for Stabilizing Lithium Metal Batteries,”
                     </span>
                     <span class="pub-journal">Advanced Functional Materials</span>, 2026.
-                    <a class="pub-link" href="https://doi.org/10.1002/adfm.77365" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/adfm.77365" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2692,7 +2345,7 @@ footer { background: #091827; }
                         “Insights into the Transition from Ionic Insulator to Conductor for Li-Mn-Cl-Based Halospinel,”
                     </span>
                     <span class="pub-journal">ACS Energy Letters</span>, 2026.
-                    <a class="pub-link" href="https://doi.org/10.1021/acsenergylett.6c01247" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1021/acsenergylett.6c01247" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2703,7 +2356,7 @@ footer { background: #091827; }
                         “Synergistic Charge Redistribution in a Dual-Atomic Fe−CoN6 on Nanofiber With Fe−N Site Preference of Intermediates Compared to Pristine Fe Single Atoms for Oxygen Redox in Zinc-Air Battery,”
                     </span>
                     <span class="pub-journal">Small</span>, 2026.
-                    <a class="pub-link" href="https://doi.org/10.1002/smll.74296" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/smll.74296" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2713,7 +2366,7 @@ footer { background: #091827; }
                         “A Hybrid Bilayer Design to Control Lithium Nucleation and Dendrite Growth in Lithium Metal Batteries,”
                     </span>
                     <span class="pub-journal">ACS Applied Materials & Interfaces</span>, 2026.
-                    <a class="pub-link" href="https://pubs.acs.org/doi/10.1021/acsami.5c23307" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://pubs.acs.org/doi/10.1021/acsami.5c23307" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
             </ul>
@@ -2734,7 +2387,7 @@ footer { background: #091827; }
                         “Role of NaF in Attenuating Interfacial Instability of Lithium Metal Anode: A Strategy to Modulate SEI for Enabling Dendrite Free Lithium Metal Batteries,”
                     </span>
                     <span class="pub-journal">Small</span>, 2025.
-                    <a class="pub-link" href="https://doi.org/10.1002/smll.202512650" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/smll.202512650" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2745,7 +2398,7 @@ footer { background: #091827; }
                         “Upcycling Nitrate Waste into Power: Designing Mo Incorporated Ni–Fe Based Phosphide Nanosheets for Electrocatalytic Green Ammonia Synthesis and Zn-Nitrate Batteries,”
                     </span>
                     <span class="pub-journal">Small</span>, 2025.
-                    <a class="pub-link" href="https://doi.org/10.1002/smll.202513455" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/smll.202513455" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2757,7 +2410,7 @@ footer { background: #091827; }
                         “Mitigating Structural Degradation in O3-Layered Sodium-Ion Cathodes: Insights from Mg Doping in NaNi0.2Fe0.4Mn0.4O2,”
                     </span>
                     <span class="pub-journal">Advanced Energy Materials</span>, 2025.
-                    <a class="pub-link" href="https://doi.org/10.1002/aenm.202503573" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/aenm.202503573" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2768,7 +2421,7 @@ footer { background: #091827; }
                         “Tuning Interphase Composition in Sodium-Ion Batteries via Co-Solvent Selection and Anion-Driven Solvation Shell Engineering,”
                     </span>
                     <span class="pub-journal">Small Methods</span>, 2025.
-                    <a class="pub-link" href="https://doi.org/10.1002/smtd.202501563" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/smtd.202501563" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2778,7 +2431,7 @@ footer { background: #091827; }
                         “Predicting Electrolyte Redox Potential Trends through Long-Range Electrostatics and Configuration Ensembles: Insights from MD and QM/MM Simulations,”
                     </span>
                     <span class="pub-journal">Journal of Chemical Theory and Computation</span>, 2025.
-                    <a class="pub-link" href="https://pubs.acs.org/doi/10.1021/acs.jctc.5c01297" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://pubs.acs.org/doi/10.1021/acs.jctc.5c01297" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2789,7 +2442,7 @@ footer { background: #091827; }
                         “Single-Atomic Ni-N4 Biofuel Cell for Mimicking Intramolecular Electron-Harnessing of Laccase,”
                     </span>
                     <span class="pub-journal">Angew. Chem. Int. Ed.</span>, 2025.
-                    <a class="pub-link" href="https://doi.org/10.1002/anie.202511892" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/anie.202511892" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2801,7 +2454,7 @@ footer { background: #091827; }
                         “Decoding Anode Stability: From Nucleation Kinetics to Pattern-Guided Flux Control for Long-Cycling Anode-Less Sodium Metal Batteries,”
                     </span>
                     <span class="pub-journal">Advanced Energy Materials</span>, 2025.
-                    <a class="pub-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aenm.202503588" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aenm.202503588" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2813,7 +2466,7 @@ footer { background: #091827; }
                         “Beyond the Artifact: In Situ Quantification of True HER Kinetics During Zn Electrodeposition in Aqueous Zinc Metal Batteries,”
                     </span>
                     <span class="pub-journal">Advanced Energy Materials</span>, 2025.
-                    <a class="pub-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aenm.202503155" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aenm.202503155" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2825,7 +2478,7 @@ footer { background: #091827; }
                         “Effect of the Cation Sublattice Configuration on Li Ion Dynamics for the Spinel Li–Mg–Al–Cl System,”
                     </span>
                     <span class="pub-journal">ACS Energy Letters</span>, 2025.
-                    <a class="pub-link" href="https://pubs.acs.org/doi/10.1021/acsenergylett.5c02238" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://pubs.acs.org/doi/10.1021/acsenergylett.5c02238" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2835,7 +2488,7 @@ footer { background: #091827; }
                         “Black Phosphorus Nanosheets as Efficient Ion Navigators at Room Temperature in Polyacrylonitrile-Based Composite Solid Polymer Electrolyte for Li-Ion Batteries,”
                     </span>
                     <span class="pub-journal">Small</span>, 2025.
-                    <a class="pub-link" href="https://doi.org/10.1002/smll.202504995" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/smll.202504995" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2847,7 +2500,7 @@ footer { background: #091827; }
                         “Fe-Single-Atom Incorporated Wood-Derived Anode with Fe-N-C/Fe3C Structural Unit and Hollow Diffusion Sites for Enhanced Sodium-Ion Storage,”
                     </span>
                     <span class="pub-journal">Small</span>, 2025.
-                    <a class="pub-link" href="https://doi.org/10.1002/smll.202507064" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/smll.202507064" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2857,7 +2510,7 @@ footer { background: #091827; }
                         “LixSiyOz coating for LiCoO2 cathode material using atomic layer deposition (ALD),”
                     </span>
                     <span class="pub-journal">Journal of Solid State Electrochemistry</span>, 2025.
-                    <a class="pub-link" href="https://link.springer.com/article/10.1007/s10008-025-06399-7" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://link.springer.com/article/10.1007/s10008-025-06399-7" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2868,7 +2521,7 @@ footer { background: #091827; }
                         “Doping Strategies in Ni-Rich NCM Cathode Materials for Next-Generation Li-Ion Batteries: A Systematic Computational Study,”
                     </span>
                     <span class="pub-journal">ACS Applied Energy Materials</span>, 2025.
-                    <a class="pub-link" href="https://pubs.acs.org/doi/10.1021/acsaem.5c01325" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://pubs.acs.org/doi/10.1021/acsaem.5c01325" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2877,7 +2530,7 @@ footer { background: #091827; }
                         “Multidopant Induced Entropy Effect on TiS2/TiSe2-Based Layered Anode and Formation of Electrode–Electrolyte Interphase,”
                     </span>
                     <span class="pub-journal">Batteries and Supercapacitors</span>, 2025.
-                    <a class="pub-link" href="https://doi.org/10.1002/batt.202500299" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1002/batt.202500299" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2887,7 +2540,7 @@ footer { background: #091827; }
                         “Theoretical Study on High-Entropy Oxyfluoride Cathodes for Sodium-Ion Batteries,”
                     </span>
                     <span class="pub-journal">ACS Applied Energy Materials</span>, 2025.
-                    <a class="pub-link" href="https://pubs.acs.org/doi/abs/10.1021/acsaem.5c00035" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://pubs.acs.org/doi/abs/10.1021/acsaem.5c00035" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
             </ul>
@@ -2911,7 +2564,7 @@ footer { background: #091827; }
                         “Fluorinated Co-Solvents Enable Excellent Performances of Practical Cells Comprising LixSiO-Graphite Composite Anodes and LiNi0.89Co0.05Mn0.05Al0.01O2 (NCMA) Cathodes,”
                     </span>
                     <span class="pub-journal">Small</span>, 2024.
-                    <a class="pub-link" href="https://onlinelibrary.wiley.com/doi/abs/10.1002/smll.202403694" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://onlinelibrary.wiley.com/doi/abs/10.1002/smll.202403694" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2923,7 +2576,7 @@ footer { background: #091827; }
                         “Inclusion of Anion Additives in the Inner Solvation Shell to Regulate the Composition of Solid Electrolyte Interphase,”
                     </span>
                     <span class="pub-journal">Advanced Energy Materials</span>, 2024.
-                    <a class="pub-link" href="https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/aenm.202401268" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/aenm.202401268" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2935,7 +2588,7 @@ footer { background: #091827; }
                         “Unleashing the impact of Nb-doped, single crystal, cobalt-free P2-type Na0.67Ni0.33Mn0.67O2 on elevating the cycle life of sodium-ion batteries,”
                     </span>
                     <span class="pub-journal">Energy Storage Materials</span>, 2024.
-                    <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S2405829724002629" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S2405829724002629" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
             </ul>
@@ -2959,7 +2612,7 @@ footer { background: #091827; }
                         “Biopolymer-Assisted Synthesis of P-Doped TiO2 Nanoparticles for High-Performance Li-ion Batteries: A Comprehensive Study,”
                     </span>
                     <span class="pub-journal">Batteries & Supercaps</span>, 2023.
-                    <a class="pub-link" href="https://chemistry-europe.onlinelibrary.wiley.com/doi/abs/10.1002/batt.202300424" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://chemistry-europe.onlinelibrary.wiley.com/doi/abs/10.1002/batt.202300424" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2968,7 +2621,7 @@ footer { background: #091827; }
                         “Theoretical Insights into High-Entropy Ni-Rich Layered Oxide Cathodes for Low-Strain Li-Ion Batteries,”
                     </span>
                     <span class="pub-journal">Chemistry of Materials</span>, 2023.
-                    <a class="pub-link" href="https://pubs.acs.org/doi/abs/10.1021/acs.chemmater.3c01182" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://pubs.acs.org/doi/abs/10.1021/acs.chemmater.3c01182" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2977,7 +2630,7 @@ footer { background: #091827; }
                         “Coexistence of Rashba effect and spin–valley coupling in TiX2 (X= Te, S, and Se) based heterostructures,”
                     </span>
                     <span class="pub-journal">Applied Physics Letters</span>, 2023.
-                    <a class="pub-link" href="https://doi.org/10.1063/5.0142404" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1063/5.0142404" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -2990,7 +2643,7 @@ footer { background: #091827; }
                         “Stabilizing Ni-rich high energy cathodes for advanced lithium-ion batteries: the case of LiNi0.9Co0.1O2,”
                     </span>
                     <span class="pub-journal">Journal of Materials Chemistry A</span>, 2023.
-                    <a class="pub-link" href="https://pubs.rsc.org/en/content/articlehtml/2023/ta/d3ta00444a" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://pubs.rsc.org/en/content/articlehtml/2023/ta/d3ta00444a" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
             </ul>
@@ -3010,7 +2663,7 @@ footer { background: #091827; }
                         “Coexistence of Rashba Effect and Spin-valley Coupling in TiX2 (X= Te, S and Se) based Heterostructures,”
                     </span>
                     <span class="pub-journal">Archive</span>, 2022.
-                    <a class="pub-link" href="https://doi.org/10.48550/arXiv.2212.14508" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.48550/arXiv.2212.14508" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
             </ul>
@@ -3030,7 +2683,7 @@ footer { background: #091827; }
                         “Stability and electronic properties of the graphene-supported FeO nanostructures including clusters and monolayer,”
                     </span>
                     <span class="pub-journal">Applied Surface Science</span>, 2021.
-                    <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S0169433221020341" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S0169433221020341" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3040,7 +2693,7 @@ footer { background: #091827; }
                         “The interaction of two-dimensional P2SiS nanosheet with environmental toxic NCG molecules for sensor application: A DFT study,”
                     </span>
                     <span class="pub-journal">Sensors and Actuators A: Physical</span>, 2021.
-                    <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S0924424721000698" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S0924424721000698" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3049,7 +2702,7 @@ footer { background: #091827; }
                         “First-principles calculations of SiBi nanosheets as sensors for oxygen-containing gases,”
                     </span>
                     <span class="pub-journal">ACS Applied Nano Materials</span>, 2021.
-                    <a class="pub-link" href="https://pubs.acs.org/doi/abs/10.1021/acsanm.0c02998" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://pubs.acs.org/doi/abs/10.1021/acsanm.0c02998" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3058,7 +2711,7 @@ footer { background: #091827; }
                         “Electronic and thermal properties of monolayer MoS2: a first-principles study,”
                     </span>
                     <span class="pub-journal">Materials Today: Proceedings</span>, 2021.
-                    <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S2214785321056212" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S2214785321056212" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
             </ul>
@@ -3078,7 +2731,7 @@ footer { background: #091827; }
                         “Chemical topology of 2-dimensional MoB2 sheet: First-principles study,”
                     </span>
                     <span class="pub-journal">AIP Conference Proceedings</span>, 2020.
-                    <a class="pub-link" href="https://doi.org/10.1063/5.0016624" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1063/5.0016624" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
             </ul>
@@ -3099,7 +2752,7 @@ footer { background: #091827; }
                         “CrI3-WTe2: A Novel Two-Dimensional Heterostructure as Multisensor for BrF3 and COCl2 Toxic Gases,”
                     </span>
                     <span class="pub-journal">Scientific Reports</span>, 2019.
-                    <a class="pub-link" href="https://www.nature.com/articles/s41598-019-47685-5" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://www.nature.com/articles/s41598-019-47685-5" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3108,7 +2761,7 @@ footer { background: #091827; }
                         “Effect of Nb doping on electron transport mechanism of CrSi2: A first-principles investigation,”
                     </span>
                     <span class="pub-journal">AIP Conference Proceedings</span>, 2019.
-                    <a class="pub-link" href="https://doi.org/10.1063/1.5113258" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1063/1.5113258" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3117,7 +2770,7 @@ footer { background: #091827; }
                         “Effect of SrO termination on electron transport of MoS2/SrTiO3 heterostructure: A DFT approach,”
                     </span>
                     <span class="pub-journal">Applied Surface Science</span>, 2019.
-                    <a class="pub-link" href="https://doi.org/10.1016/j.apsusc.2019.05.051" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1016/j.apsusc.2019.05.051" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3126,7 +2779,7 @@ footer { background: #091827; }
                         “Effect of transition metal (TM: Cr and Mn) doping on charge transport properties of ScNiBi: a density functional theory approach,”
                     </span>
                     <span class="pub-journal">Materials Research Express</span>, 2019.
-                    <a class="pub-link" href="https://iopscience.iop.org/article/10.1088/2053-1591/ab0156/meta" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://iopscience.iop.org/article/10.1088/2053-1591/ab0156/meta" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3136,7 +2789,7 @@ footer { background: #091827; }
                         “An ab initio study of sensing applications of MoB2 monolayer: a potential gas sensor,”
                     </span>
                     <span class="pub-journal">Physical Chemistry Chemical Physics</span>, 2019.
-                    <a class="pub-link" href="https://doi.org/10.1039/C8CP07038E" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1039/C8CP07038E" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
             </ul>
@@ -3157,7 +2810,7 @@ footer { background: #091827; }
                         “MoB2 Driven Metallic Behavior and Interfacial Charge Transport Mechanism in MoS2/MoB2 Heterostructure: A First-Principles Study,”
                     </span>
                     <span class="pub-journal">Scientific Reports</span>, 2018.
-                    <a class="pub-link" href="https://www.nature.com/articles/s41598-018-32850-z" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://www.nature.com/articles/s41598-018-32850-z" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3166,7 +2819,7 @@ footer { background: #091827; }
                         “Investigation of electronic structure and chemical bonding of intermetallic Pd2HfIn: An ab-initio study,”
                     </span>
                     <span class="pub-journal">AIP Conference Proceedings</span>, 2018.
-                    <a class="pub-link" href="https://doi.org/10.1063/1.5033029" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1063/1.5033029" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3175,7 +2828,7 @@ footer { background: #091827; }
                         “Investigation of strain effect on electronic, chemical bonding, magnetic and phonon properties of ScNiBi: a DFT study,”
                     </span>
                     <span class="pub-journal">Materials Research Express</span>, 2018.
-                    <a class="pub-link" href="https://iopscience.iop.org/article/10.1088/2053-1591/aab7ca/meta" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://iopscience.iop.org/article/10.1088/2053-1591/aab7ca/meta" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3184,7 +2837,7 @@ footer { background: #091827; }
                         “Interfacial Coupling Effect on Electron Transport in MoS2/SrTiO3 Heterostructure: An Ab-initio Study,”
                     </span>
                     <span class="pub-journal">Scientific Reports</span>, 2018.
-                    <a class="pub-link" href="https://www.nature.com/articles/s41598-017-18984-6" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://www.nature.com/articles/s41598-017-18984-6" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
             </ul>
@@ -3204,7 +2857,7 @@ footer { background: #091827; }
                         “Electro-optic response of metal halide: A first-principles study,”
                     </span>
                     <span class="pub-journal">Pramana-J Phys</span>, 2017.
-                    <a class="pub-link" href="https://link.springer.com/article/10.1007/s12043-017-1411-2" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://link.springer.com/article/10.1007/s12043-017-1411-2" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3213,7 +2866,7 @@ footer { background: #091827; }
                         “Thermal transport properties of bulk and monolayer MoS2: an ab-initio approach,”
                     </span>
                     <span class="pub-journal">Journal of Physics: Conference Series</span>, 2017.
-                    <a class="pub-link" href="https://iopscience.iop.org/article/10.1088/1742-6596/836/1/012052/meta" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://iopscience.iop.org/article/10.1088/1742-6596/836/1/012052/meta" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
             </ul>
@@ -3233,7 +2886,7 @@ footer { background: #091827; }
                         “First-principles calculation for phonon and optoelectronic properties of CsSnI3,”
                     </span>
                     <span class="pub-journal">AIP Conference Proceedings</span>, 2016.
-                    <a class="pub-link" href="https://doi.org/10.1063/1.4947965" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1063/1.4947965" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3243,7 +2896,7 @@ footer { background: #091827; }
                         “The structural, electronic and phonon behavior of CsPbI3: a first principles study,”
                     </span>
                     <span class="pub-journal">AIP Conference Proceedings</span>, 2016.
-                    <a class="pub-link" href="https://doi.org/10.1063/1.4946150" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1063/1.4946150" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3253,7 +2906,7 @@ footer { background: #091827; }
                         “Thermodynamical properties of ceramic fuel cell Ba0.2Ca0.8ZrO3,”
                     </span>
                     <span class="pub-journal">AIP Conference Proceedings</span>, 2016.
-                    <a class="pub-link" href="https://doi.org/10.1063/1.4948027" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1063/1.4948027" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
                 <li class="pub-item">
@@ -3263,7 +2916,7 @@ footer { background: #091827; }
                         “Thermal properties of solid oxide fuel cell perovskite LaCrO3,”
                     </span>
                     <span class="pub-journal">AIP Conference Proceedings</span>, 2016.
-                    <a class="pub-link" href="https://doi.org/10.1063/1.4946076" target="_blank">DOI →</a>
+                    <a class="pub-link" href="https://doi.org/10.1063/1.4946076" target="_blank" rel="noopener noreferrer">DOI →</a>
                 </li>
 
             </ul>
@@ -3711,7 +3364,7 @@ footer { background: #091827; }
                 <p>
                     <a
                         href="https://www.tcgcrest.org/programs/"
-                        target="_blank"
+                        target="_blank" rel="noopener noreferrer"
                     >
                         TCG CREST Admissions →
                     </a>
@@ -3720,7 +3373,7 @@ footer { background: #091827; }
                 <p>
                     <a
                         href="https://www.tcgcrest.org/institutes/rise/"
-                        target="_blank"
+                        target="_blank" rel="noopener noreferrer"
                     >
                         RISE Website →
                     </a>
@@ -3830,7 +3483,7 @@ footer { background: #091827; }
 
                     <a
                         href="https://www.linkedin.com/in/amreen-bano-ph-d-48a28844/"
-                        target="_blank"
+                        target="_blank" rel="noopener noreferrer"
                         title="LinkedIn"
                     >
                         <img
@@ -3841,7 +3494,7 @@ footer { background: #091827; }
 
                     <a
                         href="https://www.researchgate.net/profile/Amreen-Bano?ev=hdr_xprf"
-                        target="_blank"
+                        target="_blank" rel="noopener noreferrer"
                         title="ResearchGate"
                     >
                         <img
@@ -3852,7 +3505,7 @@ footer { background: #091827; }
 
                     <a
                         href="https://scholar.google.com/citations?user=0IR8OWkAAAAJ&hl=en"
-                        target="_blank"
+                        target="_blank" rel="noopener noreferrer"
                         title="Google Scholar"
                     >
                         <img
@@ -3934,7 +3587,48 @@ footer { background: #091827; }
 
         </div>
 
-    </div>
+        <div class="eva-panel" id="eva-assistant">
+            <div class="eva-intro">
+                <div class="eva-kicker">Meet Eva · Group Enquiry Assistant</div>
+                <h3>How can we help you connect with the group?</h3>
+                <p>Choose the topic closest to your enquiry and share a few details. Eva will organise your message for the group. Enquiries are routed to both official contact email addresses through the group's custom email service.</p>
+                <p><strong>For applicants:</strong> please include a concise research summary and, if available, a link to your CV or portfolio.</p>
+            </div>
+
+            <div class="eva-card">
+                <div class="eva-card-head">
+                    <div class="eva-avatar" aria-hidden="true">E</div>
+                    <div><strong>Eva</strong><small>AMREEN Group · Enquiry assistant</small></div>
+                </div>
+                <div class="eva-chat">
+                    <div class="eva-message">Hello! I can help direct your enquiry to the right place. What would you like to discuss?</div>
+                    <div class="eva-topic-label">Choose an enquiry type</div>
+                    <div class="eva-topics" role="group" aria-label="Enquiry type">
+                        <button class="eva-topic" type="button" data-topic="PhD / Postdoctoral opportunities">PhD / Postdoc</button>
+                        <button class="eva-topic" type="button" data-topic="JRF / SRF / Project positions">JRF / SRF / Project positions</button>
+                        <button class="eva-topic" type="button" data-topic="Research collaboration">Research collaboration</button>
+                        <button class="eva-topic" type="button" data-topic="Computational materials modelling">Computational modelling</button>
+                        <button class="eva-topic" type="button" data-topic="Internship / Student enquiry">Internship / Student enquiry</button>
+                        <button class="eva-topic" type="button" data-topic="General enquiry">General enquiry</button>
+                    </div>
+                    <div class="eva-selected-topic" id="evaSelectedTopic" aria-live="polite">Please select an enquiry type to get started.</div>
+                </div>
+
+                <form class="eva-form" id="evaForm">
+                    <input type="hidden" name="topic" id="evaTopic" value="">
+                    <div><label for="evaName">Your name *</label><input id="evaName" name="name" type="text" maxlength="120" required placeholder="Full name"></div>
+                    <div><label for="evaEmail">Email address *</label><input id="evaEmail" name="email" type="email" maxlength="254" required placeholder="you@example.com"></div>
+                    <div><label for="evaAffiliation">Institution / affiliation</label><input id="evaAffiliation" name="affiliation" type="text" maxlength="180" placeholder="University, institute or organisation"></div>
+                    <div><label for="evaRole">Current position / status</label><input id="evaRole" name="role" type="text" maxlength="120" placeholder="e.g. PhD scholar, faculty, applicant"></div>
+                    <div class="full"><label for="evaMessage">Your research interest / enquiry *</label><textarea id="evaMessage" name="message" maxlength="6000" required placeholder="Briefly describe your research background, the opportunity or collaboration you are interested in, and your question."></textarea></div>
+                    <div class="full"><label for="evaCv">CV / profile / document link (optional)</label><input id="evaCv" name="cv_link" type="url" maxlength="1000" placeholder="https://…"></div>
+                    <div class="eva-honey" aria-hidden="true"><label for="evaWebsite">Leave this field empty</label><input id="evaWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                    <button class="eva-submit" id="evaSubmit" type="submit">Send enquiry to the AMREEN Group →</button>
+                    <p class="eva-privacy">Your details will be used only to respond to this enquiry. Please do not include confidential or sensitive information.</p>
+                </form>
+                <div class="eva-status" id="evaStatus" role="status" aria-live="polite"></div>
+            </div>
+        </div>
 
 </section>
 
@@ -3989,8 +3683,7 @@ function toggleMenu() {
     const nav = document.getElementById("navLinks");
 
     const isOpen = nav.classList.toggle("open");
-    const button = document.querySelector(".mobile-menu");
-    button.setAttribute("aria-expanded", String(isOpen));
+    document.querySelector(".mobile-menu").setAttribute("aria-expanded", String(isOpen));
 
 }
 
@@ -4165,7 +3858,7 @@ function openResearch(key) {
 
     document.getElementById("modalContent").innerHTML = `
         <div class="section-label">Research Area</div>
-        <h2 id="modalTitle">${data.title}</h2>
+        <h2>${data.title}</h2>
         ${data.text}
     `;
 
@@ -4232,150 +3925,149 @@ function showYear(year, button) {
 
     button.classList.add("active");
 
-    if (publicationSearch) {
-        publicationSearch.dispatchEvent(new Event("input"));
-    }
-
 }
 
 
 /* =========================================================
-   PUBLICATION SEARCH
+   CONTINUOUS-PAGE NAVIGATION + ACTIVE SECTION INDICATOR
 ========================================================= */
-const publicationSearch = document.getElementById("publicationSearch");
-if (publicationSearch) {
-    publicationSearch.addEventListener("input", function () {
-        const query = this.value.trim().toLowerCase();
-        const activeYear = document.querySelector(".pub-year.active");
-        if (!activeYear) return;
+const nav = document.getElementById("navLinks");
+const navItems = [...document.querySelectorAll(".nav-links a[data-page]")];
+const sectionIds = navItems.map(link => link.dataset.page);
+const anchorSections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
 
-        const items = activeYear.querySelectorAll(".pub-item");
-        let visible = 0;
-        items.forEach(item => {
-            const match = item.textContent.toLowerCase().includes(query);
-            item.hidden = !match;
-            if (match) visible++;
-        });
-
-        const status = document.getElementById("publicationSearchStatus");
-        status.textContent = query
-            ? `${visible} publication${visible === 1 ? "" : "s"} found in ${activeYear.id.replace("pub-", "")}.`
-            : "";
-    });
-}
-
-/* =========================================================
-   TOP-LEVEL TAB / PAGE NAVIGATION
-========================================================= */
-
-const pageSections = document.querySelectorAll(".page-section");
-const navLinks = document.querySelectorAll(".nav-links a[data-page]");
-
-function showPage(page, updateHash = true) {
-    pageSections.forEach(section => {
-        section.classList.toggle(
-            "active-page",
-            section.dataset.page === page
-        );
-    });
-
-    navLinks.forEach(link => {
-        link.classList.toggle(
-            "active",
-            link.dataset.page === page
-        );
-    });
-
-    if (updateHash) {
-        history.pushState(null, "", "#" + page);
-    }
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-    document.getElementById("navLinks").classList.remove("open");
+function closeMobileMenu() {
+    nav.classList.remove("open");
     const menuButton = document.querySelector(".mobile-menu");
     if (menuButton) menuButton.setAttribute("aria-expanded", "false");
 }
 
-navLinks.forEach(link => {
-    link.addEventListener("click", function(event) {
-        event.preventDefault();
-        showPage(this.dataset.page);
+function setActiveNavigation(id) {
+    navItems.forEach(link => {
+        const active = link.dataset.page === id;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
     });
-});
-
-/* Internal buttons/links that point to a top-level page */
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-    const target = link.getAttribute("href").substring(1);
-
-    if ([
-        "home",
-        "research",
-        "people",
-        "publications",
-        "news",
-        "gallery",
-        "opportunities",
-        "contact"
-    ].includes(target) && !link.dataset.page) {
-        link.addEventListener("click", function(event) {
-            event.preventDefault();
-            showPage(target);
-        });
-    }
-});
-
-/* Open the correct tab when a page is loaded with a hash. */
-const initialPage = window.location.hash.substring(1);
-if ([
-    "home",
-    "research",
-    "people",
-    "publications",
-    "news",
-    "gallery",
-    "opportunities",
-    "contact"
-].includes(initialPage)) {
-    showPage(initialPage, false);
-} else {
-    showPage("home", false);
 }
 
-window.addEventListener("popstate", function() {
-    const page = window.location.hash.substring(1);
-    showPage(
-        [
-            "home",
-            "research",
-            "people",
-            "publications",
-            "news",
-            "gallery",
-            "opportunities",
-            "contact"
-        ].includes(page) ? page : "home",
-        false
-    );
+navItems.forEach(link => {
+    link.addEventListener("click", event => {
+        const targetId = link.dataset.page;
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        event.preventDefault();
+        closeMobileMenu();
+        history.pushState(null, "", `#${targetId}`);
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        setActiveNavigation(targetId);
+    });
 });
 
+const sectionObserver = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    if (visible.length) setActiveNavigation(visible[0].target.id);
+}, { rootMargin: "-22% 0px -68% 0px", threshold: [0, .15, .35, .6] });
+anchorSections.forEach(section => sectionObserver.observe(section));
+
+function navigateToHash() {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (!id) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const target = document.getElementById(id);
+    if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (sectionIds.includes(id)) setActiveNavigation(id);
+    }
+}
+window.addEventListener("popstate", navigateToHash);
+window.addEventListener("hashchange", navigateToHash);
 
 /* =========================================================
-   CLOSE MOBILE MENU AFTER CLICK
+   PUBLICATION SEARCH — searches every year at once
 ========================================================= */
-
-navLinks.forEach(link => {
-
-    link.addEventListener("click", function() {
-
-        document
-            .getElementById("navLinks")
-            .classList.remove("open");
-
+const publicationSearch = document.getElementById("publicationSearch");
+if (publicationSearch) {
+    const yearPanels = [...document.querySelectorAll(".pub-year")];
+    const yearTabs = document.querySelector(".publication-tabs");
+    const publicationItems = [...document.querySelectorAll(".pub-item")];
+    const emptyMessage = document.getElementById("publicationSearchEmpty");
+    publicationSearch.addEventListener("input", () => {
+        const query = publicationSearch.value.trim().toLocaleLowerCase();
+        const searching = query.length > 0;
+        yearPanels.forEach(panel => panel.classList.toggle("search-mode", searching));
+        yearTabs?.classList.toggle("searching", searching);
+        let matches = 0;
+        publicationItems.forEach(item => {
+            const match = !searching || item.textContent.toLocaleLowerCase().includes(query);
+            item.classList.toggle("search-hidden", !match);
+            if (match) matches++;
+        });
+        emptyMessage?.classList.toggle("visible", searching && matches === 0);
     });
+}
 
+/* =========================================================
+   EVA — enquiry hand-off to the custom backend
+   Configure this URL after deploying the backend service.
+========================================================= */
+const EVA_API_ENDPOINT = "https://YOUR-BACKEND-DOMAIN/api/eva/enquiry";
+const evaForm = document.getElementById("evaForm");
+const evaStatus = document.getElementById("evaStatus");
+const evaSubmit = document.getElementById("evaSubmit");
+const evaTopicInput = document.getElementById("evaTopic");
+const evaSelectedTopic = document.getElementById("evaSelectedTopic");
+
+document.querySelectorAll(".eva-topic").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".eva-topic").forEach(item => item.classList.remove("selected"));
+        button.classList.add("selected");
+        evaTopicInput.value = button.dataset.topic;
+        evaSelectedTopic.textContent = `Selected: ${button.dataset.topic}`;
+        document.getElementById("evaMessage").focus();
+    });
 });
 
+if (evaForm) {
+    evaForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        evaStatus.className = "eva-status";
+        if (!evaTopicInput.value) {
+            evaStatus.textContent = "Please choose an enquiry type above before sending your message.";
+            evaStatus.classList.add("visible", "error");
+            document.querySelector(".eva-topic")?.focus();
+            return;
+        }
+        if (EVA_API_ENDPOINT.includes("YOUR-BACKEND-DOMAIN")) {
+            evaStatus.innerHTML = 'Eva’s form is ready, but the custom email backend has not yet been deployed. Please email <a href="mailto:amreen.bano@tcgcrest.org">amreen.bano@tcgcrest.org</a> or <a href="mailto:banoamreen.7@gmail.com">banoamreen.7@gmail.com</a> for now.';
+            evaStatus.classList.add("visible", "error");
+            return;
+        }
+        const payload = Object.fromEntries(new FormData(evaForm).entries());
+        evaSubmit.disabled = true;
+        evaSubmit.textContent = "Sending your enquiry…";
+        try {
+            const response = await fetch(EVA_API_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(result.message || "The enquiry could not be sent. Please try again.");
+            evaStatus.textContent = "Thank you! Your enquiry has been sent to the AMREEN Group. A copy has been routed to both group contact addresses.";
+            evaStatus.classList.add("visible", "success");
+            evaForm.reset();
+            document.querySelectorAll(".eva-topic").forEach(item => item.classList.remove("selected"));
+            evaSelectedTopic.textContent = "Please select an enquiry type to get started.";
+        } catch (error) {
+            evaStatus.textContent = error.message || "Something went wrong. Please email the group directly.";
+            evaStatus.classList.add("visible", "error");
+        } finally {
+            evaSubmit.disabled = false;
+            evaSubmit.textContent = "Send enquiry to the AMREEN Group →";
+        }
+    });
+}
 
 /* =========================================================
    BACK TO TOP
