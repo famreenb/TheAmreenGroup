@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<meta property="og:title" content="The AMREEN Group | Computational Energy Materials">
+<meta property="og:description" content="Computational design and atomistic modelling of next-generation energy materials at RISE, TCG CREST, Kolkata.">
 
 <title>The AMREEN Group | Computational Energy Materials</title>
 
@@ -1209,6 +1212,431 @@ footer {
     }
 }
 
+
+
+/* =========================================================
+   AMREEN GROUP — VISUAL REFINEMENT LAYER
+   This layer intentionally overrides the original styles.
+========================================================= */
+
+:root {
+    --navy: #10243a;
+    --blue: #183f5d;
+    --light-blue: #eaf3f5;
+    --accent: #087e83;
+    --dark: #132536;
+    --text: #3e5262;
+    --muted: #718292;
+    --light: #f4f7f8;
+    --border: #dce5e9;
+    --gold: #c79b4b;
+    --max-width: 1220px;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #405363;
+    line-height: 1.75;
+    letter-spacing: 0.005em;
+}
+
+a { transition: color .2s ease, background .2s ease, border-color .2s ease; }
+
+:focus-visible {
+    outline: 3px solid #d6ad62;
+    outline-offset: 3px;
+}
+
+.container { width: min(92%, var(--max-width)); }
+
+/* Institutional strip and identity */
+.institution-bar {
+    background: #edf2f4;
+    color: #526777;
+    font-size: .78rem;
+    letter-spacing: .025em;
+}
+
+.institution-bar .container { min-height: 39px; }
+
+.site-header {
+    background: rgba(255,255,255,.97);
+    border-bottom: 1px solid #e5ebee;
+}
+
+.header-main {
+    min-height: 122px;
+    gap: 24px;
+}
+
+.brand { gap: 20px; }
+.group-logo { width: 102px; max-height: 96px; }
+.brand-text h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 3vw, 2.35rem);
+    font-weight: 500;
+    letter-spacing: -.04em;
+}
+.brand-text p {
+    max-width: 590px;
+    font-size: .82rem;
+    line-height: 1.5;
+    letter-spacing: .015em;
+}
+.header-affiliation {
+    padding-left: 24px;
+    border-left: 1px solid var(--border);
+    font-size: .84rem;
+    line-height: 1.6;
+}
+
+/* Navigation */
+.main-nav {
+    background: #10243a;
+    box-shadow: 0 5px 18px rgba(16,36,58,.12);
+}
+.nav-inner { min-height: 56px; }
+.nav-links a {
+    padding: 17px 16px;
+    font-size: .84rem;
+    letter-spacing: .02em;
+}
+.nav-links a:hover,
+.nav-links a.active {
+    background: #1a465d;
+    box-shadow: inset 0 -3px 0 #d0a75e;
+}
+.mobile-menu { padding: 10px 4px; }
+
+/* Hero */
+.hero {
+    position: relative;
+    min-height: 570px;
+    isolation: isolate;
+    background:
+        linear-gradient(90deg, rgba(8,25,42,.96) 0%, rgba(13,43,64,.88) 52%, rgba(13,43,64,.48) 100%),
+        url("images/high_entropy_figure.jpg") center 48%/cover;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: 5px;
+    background: linear-gradient(90deg, #087e83, #d0a75e, transparent 80%);
+}
+.hero-content { max-width: 900px; padding: 92px 0; }
+.hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 13px;
+    border: 1px solid rgba(220,239,244,.35);
+    border-radius: 3px;
+    background: rgba(255,255,255,.07);
+    color: #c5e2e6;
+    font-size: .72rem;
+    letter-spacing: .17em;
+}
+.hero h2 {
+    max-width: 850px;
+    margin-top: 22px;
+    font-size: clamp(2.8rem, 6.3vw, 5rem);
+    letter-spacing: -.045em;
+    line-height: 1.04;
+}
+.hero p {
+    max-width: 760px;
+    margin-top: 22px;
+    color: #e0eaf0;
+    font-size: 1.08rem;
+}
+.hero-buttons { margin-top: 34px; gap: 12px; }
+.btn {
+    border-radius: 3px;
+    padding: 13px 23px;
+    font-weight: 650;
+    letter-spacing: .015em;
+}
+.btn-primary {
+    background: #d4ad68;
+    border-color: #d4ad68;
+    color: #142b40;
+}
+.btn-primary:hover {
+    background: #e4c487;
+    border-color: #e4c487;
+    color: #142b40;
+}
+.btn:not(.btn-primary) {
+    background: rgba(255,255,255,.07);
+    border-color: rgba(255,255,255,.55);
+}
+.btn:not(.btn-primary):hover { background: #fff; }
+
+/* Sections and headings */
+.section { padding: 88px 0; }
+.section-light { background: #f4f7f8; }
+.section-header { margin-bottom: 42px; }
+.section-label {
+    color: #087e83;
+    font-size: .72rem;
+    letter-spacing: .18em;
+}
+.section h2 {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    letter-spacing: -.025em;
+}
+.section-header p { max-width: 760px; font-size: .98rem; }
+.section-dark {
+    background:
+        radial-gradient(ellipse at 90% 10%, rgba(8,126,131,.18), transparent 42%),
+        #10243a;
+}
+
+/* Intro */
+.introduction { gap: 72px; }
+.introduction-text { font-size: 1rem; }
+.research-statement {
+    border-left: 3px solid #c79b4b;
+    padding: 16px 0 16px 23px;
+    font-size: 1.25rem;
+}
+.focus-item { padding: 15px 0; }
+.focus-item span:first-child { font-size: .91rem; }
+.focus-item span:last-child { font-size: .83rem; }
+
+/* Research cards */
+.research-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.research-item {
+    border: 1px solid #e0e8eb;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(16,36,58,.035);
+}
+.research-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(16,36,58,.12);
+}
+.research-image { height: 220px; }
+.research-image img { filter: saturate(.88); }
+.research-content { padding: 24px 25px 27px; }
+.research-number {
+    color: #a47b35;
+    letter-spacing: .14em;
+}
+.research-content h3 { line-height: 1.3; }
+.research-content p { line-height: 1.65; }
+
+/* Approach */
+.approach-grid { border-color: rgba(255,255,255,.18); }
+.approach-item { padding: 32px 26px; }
+.approach-number { color: #d5b16f; }
+.approach-item h3 { font-size: 1.32rem; }
+
+/* Research highlights */
+.highlight-grid { gap: 22px; }
+.highlight {
+    border: 1px solid #e1e8eb;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(16,36,58,.04);
+}
+.highlight-image { min-height: 220px; overflow: hidden; }
+.highlight-image img { transition: transform .45s ease; }
+.highlight:hover .highlight-image img { transform: scale(1.04); }
+.highlight-content { padding: 25px 26px; }
+.highlight-content h3 { line-height: 1.3; }
+.highlight-content a { font-weight: 650; font-size: .88rem; }
+
+/* News */
+.news-list { border-top-color: #dce5e9; }
+.news-item {
+    grid-template-columns: 145px 1fr;
+    gap: 34px;
+    padding: 25px 0;
+}
+.news-date {
+    font-size: .75rem;
+    letter-spacing: .07em;
+    padding-top: 3px;
+}
+.news-item h3 { font-size: 1.04rem; line-height: 1.5; }
+.news-item p { max-width: 850px; }
+
+/* Publication search and list */
+.publication-search {
+    max-width: 640px;
+    margin: 0 0 28px;
+}
+.publication-search label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-size: .84rem;
+    font-weight: 700;
+}
+.publication-search input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ccd9df;
+    border-radius: 4px;
+    background: #fbfcfd;
+    color: var(--dark);
+    font: inherit;
+    font-size: .9rem;
+}
+.publication-search input:focus {
+    outline: 3px solid rgba(8,126,131,.15);
+    border-color: #087e83;
+}
+.publication-search-note { min-height: 1.2em; margin: 6px 0 0; color: var(--muted); font-size: .8rem; }
+.publication-tabs { gap: 6px; border-bottom-color: #dce5e9; }
+.pub-tab { border-radius: 3px; }
+.pub-tab.active { color: #fff; background: #10243a; }
+.pub-item { padding-top: 21px; padding-bottom: 21px; line-height: 1.7; }
+.pub-title { font-weight: 650; }
+.pub-link { display: inline-block; font-weight: 700; }
+
+/* People */
+.pi-profile {
+    grid-template-columns: 235px 1fr;
+    gap: 48px;
+    padding-bottom: 60px;
+}
+.pi-photo {
+    width: 218px;
+    height: 218px;
+    border: 6px solid #edf2f4;
+    box-shadow: 0 10px 28px rgba(16,36,58,.12);
+}
+.pi-profile h3 { letter-spacing: -.025em; }
+.people-title { margin-top: 58px; }
+.people-grid { gap: 35px 28px; }
+.person {
+    padding: 25px 18px;
+    border: 1px solid #e3eaed;
+    border-radius: 5px;
+    background: #fff;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.person:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(16,36,58,.08);
+}
+.person img {
+    width: 132px;
+    height: 132px;
+    border: 4px solid #edf2f4;
+}
+.person h3 { line-height: 1.35; }
+
+/* Collaborations and gallery */
+.collaboration-list { gap: 0 20px; }
+.collaboration { padding: 20px 18px; }
+.gallery-grid { column-gap: 20px; }
+.gallery-grid figure {
+    border-radius: 4px;
+    box-shadow: 0 5px 18px rgba(16,36,58,.08);
+}
+.gallery-grid img { transition: transform .45s ease; }
+.gallery-grid figure:hover img { transform: scale(1.035); }
+
+/* Opportunities */
+.opportunity-grid { gap: 22px; }
+.opportunity {
+    border: 1px solid #e0e8eb;
+    border-top: 4px solid #087e83;
+    border-radius: 4px;
+    box-shadow: 0 5px 18px rgba(16,36,58,.04);
+}
+.opportunity h3 { line-height: 1.35; }
+
+/* Contact and footer */
+.contact-section {
+    background:
+        radial-gradient(ellipse at 10% 90%, rgba(8,126,131,.18), transparent 42%),
+        #10243a;
+}
+.contact-grid { gap: 80px; }
+.contact-row { padding: 19px 0; }
+.contact-value { line-height: 1.8; }
+.social-links a { border-radius: 4px; }
+.social-links a:hover { background: #d4ad68; }
+footer { background: #091827; }
+.footer-content { align-items: center; }
+
+/* Modal */
+.modal { backdrop-filter: blur(5px); }
+.modal-box {
+    border-radius: 6px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.25);
+}
+.modal-close {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+}
+.modal-close:hover { background: #eef3f5; }
+
+/* Back-to-top */
+.back-to-top {
+    border-radius: 4px;
+    box-shadow: 0 5px 18px rgba(16,36,58,.2);
+    font-size: 1.2rem;
+}
+.back-to-top:hover { background: #10243a; }
+
+/* Responsive refinements */
+@media (max-width: 1000px) {
+    .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .introduction { gap: 42px; }
+}
+@media (max-width: 760px) {
+    .header-main { min-height: 96px; }
+    .group-logo { width: 70px; }
+    .brand-text h1 { font-size: 1.55rem; }
+    .brand-text p { max-width: 290px; font-size: .69rem; }
+    .main-nav { position: sticky; }
+    .nav-links { background: #10243a; }
+    .nav-links a { padding: 13px 12px; }
+    .hero { min-height: 510px; background-position: 58% center; }
+    .hero-content { padding: 68px 0; }
+    .hero h2 { font-size: clamp(2.55rem, 11vw, 3.65rem); }
+    .hero p { font-size: 1rem; }
+    .section { padding: 62px 0; }
+    .research-grid { grid-template-columns: 1fr; }
+    .research-image { height: 225px; }
+    .pi-profile { grid-template-columns: 1fr; }
+    .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .news-item { grid-template-columns: 1fr; gap: 4px; }
+    .contact-grid { gap: 42px; }
+}
+@media (max-width: 480px) {
+    .brand { gap: 10px; }
+    .group-logo { width: 58px; }
+    .brand-text h1 { font-size: 1.3rem; }
+    .brand-text p { max-width: 235px; font-size: .62rem; }
+    .hero { min-height: 500px; }
+    .hero-kicker { font-size: .62rem; letter-spacing: .1em; }
+    .hero h2 { font-size: 2.55rem; }
+    .hero-buttons { align-items: stretch; flex-direction: column; max-width: 250px; }
+    .btn { text-align: center; }
+    .people-grid { grid-template-columns: 1fr; }
+    .gallery-grid { columns: 1; }
+    .modal { padding: 12px; }
+    .modal-box { padding: 55px 23px 28px; }
+    .footer-content { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
 </style>
 </head>
 
@@ -1292,7 +1720,9 @@ footer {
         <button
             class="mobile-menu"
             onclick="toggleMenu()"
-            aria-label="Open navigation"
+            aria-label="Toggle navigation"
+            aria-controls="navLinks"
+            aria-expanded="false"
         >
             ☰
         </button>
@@ -1602,6 +2032,39 @@ footer {
 
             </article>
 
+            <article class="research-item" onclick="openResearch('solid')">
+                <div class="research-image">
+                    <img src="images/electrolyte_design_figure.jpg" alt="Solid-state electrolyte research">
+                </div>
+                <div class="research-content">
+                    <div class="research-number">04</div>
+                    <h3>Solid-State Electrolytes</h3>
+                    <p>Investigating ionic migration, defects, grain boundaries and interfacial stability.</p>
+                </div>
+            </article>
+
+            <article class="research-item" onclick="openResearch('entropy')">
+                <div class="research-image">
+                    <img src="images/high_entropy_figure.jpg" alt="High-entropy energy materials">
+                </div>
+                <div class="research-content">
+                    <div class="research-number">05</div>
+                    <h3>High-Entropy Materials</h3>
+                    <p>Understanding compositional disorder, phase stability and transport in complex materials.</p>
+                </div>
+            </article>
+
+            <article class="research-item" onclick="openResearch('ml')">
+                <div class="research-image">
+                    <img src="images/anode_design.png" alt="Atomistic and machine-learning modelling">
+                </div>
+                <div class="research-content">
+                    <div class="research-number">06</div>
+                    <h3>ML Interatomic Potentials</h3>
+                    <p>Benchmarking machine-learning potentials for larger-scale atomistic simulations.</p>
+                </div>
+            </article>
+
 
         </div>
 
@@ -1614,7 +2077,7 @@ footer {
      RESEARCH MODAL
 ======================================================== -->
 
-<div class="modal" id="researchModal">
+<div class="modal" id="researchModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 
     <div class="modal-box">
 
@@ -2103,6 +2566,14 @@ footer {
 
         </div>
 
+
+        <div class="publication-search">
+            <label for="publicationSearch">Find a publication</label>
+            <input type="search" id="publicationSearch"
+                   placeholder="Search title, author, journal or keyword"
+                   autocomplete="off">
+            <p class="publication-search-note" id="publicationSearchStatus" aria-live="polite"></p>
+        </div>
 
         <div class="publication-tabs">
 
@@ -3517,7 +3988,9 @@ function toggleMenu() {
 
     const nav = document.getElementById("navLinks");
 
-    nav.classList.toggle("open");
+    const isOpen = nav.classList.toggle("open");
+    const button = document.querySelector(".mobile-menu");
+    button.setAttribute("aria-expanded", String(isOpen));
 
 }
 
@@ -3692,7 +4165,7 @@ function openResearch(key) {
 
     document.getElementById("modalContent").innerHTML = `
         <div class="section-label">Research Area</div>
-        <h2>${data.title}</h2>
+        <h2 id="modalTitle">${data.title}</h2>
         ${data.text}
     `;
 
@@ -3759,8 +4232,37 @@ function showYear(year, button) {
 
     button.classList.add("active");
 
+    if (publicationSearch) {
+        publicationSearch.dispatchEvent(new Event("input"));
+    }
+
 }
 
+
+/* =========================================================
+   PUBLICATION SEARCH
+========================================================= */
+const publicationSearch = document.getElementById("publicationSearch");
+if (publicationSearch) {
+    publicationSearch.addEventListener("input", function () {
+        const query = this.value.trim().toLowerCase();
+        const activeYear = document.querySelector(".pub-year.active");
+        if (!activeYear) return;
+
+        const items = activeYear.querySelectorAll(".pub-item");
+        let visible = 0;
+        items.forEach(item => {
+            const match = item.textContent.toLowerCase().includes(query);
+            item.hidden = !match;
+            if (match) visible++;
+        });
+
+        const status = document.getElementById("publicationSearchStatus");
+        status.textContent = query
+            ? `${visible} publication${visible === 1 ? "" : "s"} found in ${activeYear.id.replace("pub-", "")}.`
+            : "";
+    });
+}
 
 /* =========================================================
    TOP-LEVEL TAB / PAGE NAVIGATION
@@ -3791,6 +4293,8 @@ function showPage(page, updateHash = true) {
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     document.getElementById("navLinks").classList.remove("open");
+    const menuButton = document.querySelector(".mobile-menu");
+    if (menuButton) menuButton.setAttribute("aria-expanded", "false");
 }
 
 navLinks.forEach(link => {
