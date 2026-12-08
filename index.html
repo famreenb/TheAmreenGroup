@@ -900,8 +900,26 @@ body { min-height: 100vh; }
 
 .contact-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 70px;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(28px, 4vw, 54px);
+    align-items: start;
+}
+.contact-details {
+    margin-top: 30px;
+}
+.eva-panel {
+    margin-top: 0;
+    display: block;
+    min-width: 0;
+}
+.eva-intro {
+    padding: 0 0 18px;
+}
+.eva-intro h3 {
+    max-width: 520px;
+}
+.eva-card {
+    width: 100%;
 }
 
 .contact-section h2 {
@@ -1308,8 +1326,10 @@ footer { letter-spacing:.02em; }
   .nav-links a { padding:12px 15px; border-bottom:0; }
   .hero { min-height:500px; }
   .section { padding:62px 0; }
-  .eva-panel { grid-template-columns:1fr; gap:18px; margin-top:45px; }
-  .eva-intro { padding:0; }
+  .contact-grid { grid-template-columns:1fr; gap:38px; }
+  .contact-details { margin-top:26px; }
+  .eva-panel { margin-top:0; }
+  .eva-intro { padding:0 0 14px; }
   .eva-form { grid-template-columns:1fr; }
   .eva-form .full,.eva-submit,.eva-privacy { grid-column:1; }
 }
@@ -3447,8 +3467,7 @@ footer { letter-spacing:.02em; }
 
         <div class="contact-grid">
 
-
-            <div>
+            <div class="contact-left">
 
                 <div class="section-label">
                     Contact
@@ -3518,10 +3537,7 @@ footer { letter-spacing:.02em; }
 
                 </div>
 
-            </div>
-
-
-            <div class="contact-details">
+                <div class="contact-details">
 
                 <div class="contact-row">
 
@@ -3586,8 +3602,7 @@ footer { letter-spacing:.02em; }
                 </div>
 
             </div>
-
-        </div>
+            </div><!-- /.contact-left -->
 
         <div class="eva-panel" id="eva-assistant">
             <div class="eva-intro">
@@ -3631,6 +3646,10 @@ footer { letter-spacing:.02em; }
                 <div class="eva-status" id="evaStatus" role="status" aria-live="polite"></div>
             </div>
         </div>
+
+        </div><!-- /.contact-grid -->
+
+    </div><!-- /.container -->
 
 </section>
 
