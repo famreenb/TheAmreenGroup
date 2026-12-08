@@ -1338,6 +1338,298 @@ footer { letter-spacing:.02em; }
   *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
 
+
+/* =========================================================
+   AMREEN GROUP — VISUAL REDESIGN LAYER
+   New palette, typography, navigation and page hierarchy.
+========================================================= */
+:root {
+    --navy: #173b36;
+    --blue: #245e55;
+    --light-blue: #e7f0eb;
+    --accent: #b96849;
+    --dark: #172b28;
+    --text: #40534e;
+    --muted: #71817a;
+    --light: #f4f5f0;
+    --white: #ffffff;
+    --border: #dce4dc;
+    --gold: #bd8a48;
+    --max-width: 1240px;
+}
+html { scroll-behavior: smooth; }
+body {
+    color: var(--text);
+    background: #fbfcf9;
+    font-family: "Aptos", "Segoe UI", Arial, sans-serif;
+    line-height: 1.72;
+}
+a { color: var(--accent); }
+a:hover { color: var(--navy); }
+
+/* Full masthead is intentionally reserved for Home. */
+.institution-bar {
+    background: #edf1eb;
+    color: #63746b;
+    border-bottom: 1px solid #dce4dc;
+    letter-spacing: .015em;
+}
+.site-header {
+    background: #fbfcf9;
+    border-bottom: 0;
+}
+.header-main {
+    min-height: 142px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+.group-logo { width: 104px; }
+.brand { gap: 21px; }
+.brand-text h1 {
+    color: #173b36;
+    font-size: clamp(2rem, 3vw, 2.65rem);
+    letter-spacing: -.045em;
+    font-weight: 600;
+}
+.brand-text p { color: #75847c; letter-spacing: .02em; }
+.header-affiliation strong { color: #245e55; }
+
+/* Inner tabs remove the large masthead so content opens immediately. */
+body.inner-page .institution-bar,
+body.inner-page .site-header { display: none !important; }
+.main-nav {
+    position: sticky;
+    top: 0;
+    background: #173b36;
+    box-shadow: 0 5px 18px rgba(18, 45, 39, .13);
+    border-bottom: 3px solid #b96849;
+}
+.nav-inner { min-height: 62px; gap: 22px; }
+.nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: .09em;
+    font-size: .82rem;
+}
+.nav-brand:hover { color: #fff; }
+.nav-brand img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 50%;
+    padding: 3px;
+}
+.nav-brand small {
+    display: block;
+    color: #c3d6cc;
+    font-size: .56rem;
+    letter-spacing: .24em;
+    line-height: 1.1;
+}
+.nav-links { justify-content: flex-end; gap: 3px; }
+.nav-links a {
+    padding: 19px 13px;
+    color: #e9f0eb;
+    font-size: .82rem;
+    letter-spacing: .015em;
+    border-radius: 3px;
+}
+.nav-links a:hover,
+.nav-links a.active {
+    background: #2b6257;
+    color: #fff;
+}
+.mobile-menu { color: #fff; }
+
+/* Home hero becomes more editorial and less like a generic banner. */
+.hero {
+    min-height: 530px;
+    background:
+      linear-gradient(100deg, rgba(16,48,42,.96), rgba(25,77,67,.78)),
+      url("images/high_entropy_figure.jpg") center/cover;
+    border-bottom: 7px solid #b96849;
+}
+.hero-content { max-width: 900px; padding: 94px 0; }
+.hero-kicker {
+    color: #d8b89b;
+    letter-spacing: .22em;
+    font-size: .72rem;
+}
+.hero h2 {
+    max-width: 850px;
+    font-size: clamp(2.7rem, 5.8vw, 5rem);
+    font-weight: 400;
+    letter-spacing: -.035em;
+    line-height: 1.04;
+}
+.hero p { max-width: 720px; color: #e1ebe5; font-size: 1.08rem; }
+.btn {
+    border-radius: 3px;
+    padding: 13px 22px;
+    font-weight: 650;
+}
+.btn-primary { background: #d8b89b; border-color: #d8b89b; color: #173b36; }
+.btn-primary:hover { background: #fff; border-color: #fff; }
+.section { padding: 76px 0; }
+.section-light { background: #f2f5f0; }
+.section-dark, .contact-section { background: #173b36; }
+.section-label {
+    color: #b96849;
+    letter-spacing: .19em;
+    font-size: .7rem;
+}
+.section-dark .section-label { color: #d8b89b; }
+.section h2 {
+    color: #173b36;
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+    letter-spacing: -.025em;
+}
+.section-dark h2, .contact-section h2 { color: #fff; }
+.section-header { margin-bottom: 38px; }
+.section-header p { max-width: 740px; color: #71817a; }
+
+/* Research cards and highlights: quieter borders, stronger hierarchy. */
+.research-grid { gap: 22px; }
+.research-item {
+    border: 1px solid #dce4dc;
+    border-radius: 7px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(28, 55, 47, .045);
+}
+.research-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 34px rgba(28, 55, 47, .12);
+}
+.research-image { height: 220px; }
+.research-content { padding: 25px 26px 28px; }
+.research-number { color: #b96849; letter-spacing: .16em; }
+.research-content h3 { color: #173b36; font-size: 1.42rem; }
+.research-content p { color: #71817a; }
+.approach-grid {
+    border-color: rgba(255,255,255,.22);
+}
+.approach-item { padding: 32px 27px; }
+.approach-number { color: #d8b89b; }
+.highlight {
+    border: 1px solid #dce4dc;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.highlight-content h3 { color: #173b36; }
+.highlight-content p { color: #71817a; }
+
+/* Publications: cleaner, readable publication rows. */
+.publication-tabs { border-color: #dce4dc; }
+.pub-tab {
+    border-radius: 3px;
+    padding: 9px 15px;
+}
+.pub-tab:hover, .pub-tab.active {
+    color: #173b36;
+    background: #e7f0eb;
+}
+.pub-item { padding-top: 21px; padding-bottom: 21px; }
+.pub-title { color: #263e37; }
+.pub-journal { color: #9d573d; }
+
+/* People, news, gallery and opportunities use a consistent visual rhythm. */
+.pi-profile { gap: 42px; }
+.pi-photo { border: 6px solid #e7eee7; }
+.pi-profile h3, .people-title { color: #173b36; }
+.person img { border-color: #e7eee7; }
+.person h3 { color: #173b36; }
+.news-list, .news-item { border-color: #dce4dc; }
+.news-date { color: #b96849; }
+.news-item h3 { color: #173b36; }
+.opportunity {
+    border: 1px solid #dce4dc;
+    border-top: 4px solid #b96849;
+    border-radius: 5px;
+    box-shadow: 0 6px 20px rgba(28,55,47,.045);
+}
+.opportunity h3 { color: #173b36; }
+.opportunity p { color: #71817a; }
+.gallery-grid img { border-radius: 4px; }
+
+/* Contact page: matched columns, quiet left details, prominent Eva panel. */
+.contact-section {
+    background: #173b36;
+    background-image: radial-gradient(circle at 85% 10%, rgba(185,104,73,.17), transparent 33%);
+}
+.contact-grid {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(30px, 4.2vw, 58px);
+    align-items: start;
+}
+.contact-left { min-width: 0; }
+.contact-details {
+    margin-top: 32px;
+    border-top: 1px solid rgba(255,255,255,.24);
+}
+.contact-row { padding: 15px 0; }
+.contact-label { color: #d8b89b; letter-spacing: .15em; }
+.contact-value, .contact-value a { color: #f0f5f0; }
+.social-links a { border-radius: 4px; }
+.social-links a:hover { background: #d8b89b; }
+.eva-panel { margin: 0; display: block; min-width: 0; }
+.eva-intro { padding: 0 0 17px; }
+.eva-kicker { color: #d8b89b; letter-spacing: .17em; }
+.eva-intro h3 {
+    color: #fff;
+    font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+    line-height: 1.18;
+}
+.eva-intro p { color: #d1dfd6; }
+.eva-card {
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow: 0 22px 55px rgba(0,0,0,.22);
+}
+.eva-card-head { background: #edf3ee; }
+.eva-avatar { background: #b96849; }
+.eva-topic { border-radius: 4px; }
+.eva-topic:hover, .eva-topic.selected {
+    background: #e7f0eb;
+    border-color: #477b6c;
+    color: #173b36;
+}
+.eva-submit { background: #245e55; border-radius: 4px; }
+.eva-submit:hover { background: #173b36; }
+
+/* Footer and controls use the same new palette. */
+footer { background: #102c27; color: #bdcdc3; }
+.back-to-top { background: #b96849; border-radius: 4px; }
+.modal-box { border-radius: 7px; }
+.modal-close:hover { color: #b96849; }
+
+/* Responsive behavior: nav wraps cleanly; contact columns stack intentionally. */
+@media (max-width: 900px) {
+    .nav-inner { flex-wrap: wrap; }
+    .nav-brand { padding: 10px 0; }
+    .nav-links a { padding: 16px 9px; }
+    .contact-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+}
+@media (max-width: 760px) {
+    body.inner-page .main-nav { top: 0; }
+    .nav-inner { justify-content: space-between; }
+    .nav-brand { margin-right: auto; }
+    .mobile-menu { display: block; }
+    .nav-links { width: 100%; }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 12px 14px; }
+    .hero { min-height: 470px; }
+    .hero-content { padding: 65px 0; }
+    .section { padding: 56px 0; }
+    .contact-grid { grid-template-columns: 1fr; gap: 34px; }
+    .contact-details { margin-top: 24px; }
+    .eva-panel { margin-top: 0; }
+}
+
 </style>
 </head>
 
@@ -1417,6 +1709,11 @@ footer { letter-spacing:.02em; }
 <nav class="main-nav">
 
     <div class="container nav-inner">
+
+        <a class="nav-brand" href="#home" aria-label="The AMREEN Group home">
+            <img src="images/group_logo.png" alt="" aria-hidden="true">
+            <span>AMREEN <small>GROUP</small></span>
+        </a>
 
         <button
             class="mobile-menu"
@@ -3985,9 +4282,10 @@ function showPage(page, updateHistory = true, scrollToTop = true) {
         history.pushState({ page: selectedPage }, "", "#" + selectedPage);
     }
 
+    document.body.classList.toggle("inner-page", selectedPage !== "home");
     closeMobileMenu();
 
-    // A new tab starts at its own beginning, not halfway down a previous tab.
+    // The selected tab begins immediately below the compact navigation.
     if (scrollToTop) {
         window.scrollTo({ top: 0, behavior: "auto" });
     }
